@@ -1,0 +1,21 @@
+@font-face {
+  font-family: myFont;
+  src: url(font/Panic.ttf);
+}
+
+* {
+  margin: 0;
+}
+
+.app{
+  height: 100vh;
+  width: 100vw;
+  background-image: url(assets/ai-vr.gif);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: myFont;
+}
