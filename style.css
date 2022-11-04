@@ -7,7 +7,11 @@
   margin: 0;
 }
 
-.app{
+body{
+  overflow-x: hidden;
+}
+
+.site{
   height: 100vh;
   width: 100vw;
   background-image: url(assets/ai-vr.gif);
@@ -17,5 +21,20 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  flex-direction: column;
+  font-family: myFont;
+}
+
+.under-construction{
+  height: 100vh;
+  width: 100vw;
+  background-image: url(assets/saturn.gif);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
   font-family: myFont;
 }
