@@ -71,12 +71,17 @@ body{
   font-family: source-serif-pro, Georgia, Cambria, "Times New Roman", Times, serif;
 }
 .title {
+  text-align: center;
   font-family: vga;
+  font-size: 3em;
+  padding: 0.3em 1em 0.3em 1em;
 }
 .subtitle{
+  text-align: center;
   font-family: source-serif-pro-italic;
   color: rgb(114, 114, 114);
 }
 .paragraph{
   width: 100%;
+  padding: 0.8em 1em 0.8em 1em;
 }
