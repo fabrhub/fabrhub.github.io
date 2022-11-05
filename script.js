@@ -1,6 +1,6 @@
-const underConstruction = true;
+const underConstruction = false;
 if (underConstruction){
-    document.getElementsByClassName("site")[0].style.display = "none";
+    document.getElementsByClassName("splash")[0].style.display = "none";
     document.getElementsByClassName("under-construction")[0].style.display = "flex";
 }
 
