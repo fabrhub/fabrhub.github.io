@@ -26,6 +26,11 @@
   box-sizing: border-box;
 }
 
+body{
+  width: 100vw;
+  overflow-x: hidden;
+}
+
 /* splash OR under construction - the index */
 .splash{
   height: 100vh;
@@ -114,7 +119,7 @@
 .title {
   font-family: vga;
   font-size: 2.2em;
-  padding: 0.3em 1em 0.3em 1em;
+  margin: 0.2em 1em 0.2em 1em;
 }
 .subtitle{
   font-family: source-serif-pro-italic;
@@ -125,12 +130,25 @@
   font-weight: 300;
   font-family: source-serif-pro-italic;
   color: rgb(114, 114, 114);
+  margin-top: 1em;
+  margin-bottom: 1em;
 }
 .paragraph{
+  font-size: 0.9em;
   width: 100%;
-  padding: 0.8em 1em 0.8em 1em;
+  padding: 0.8em 1.2em ;
+  color: #292929;
+  line-height: 1.5em;
 }
 .btn-icon{
   height: 2em;
   margin: 0.5em;
+}
+.img-full-width{
+  width: 90%;
+}
+figcaption{
+  font-size: 0.7em;
+  color: rgb(114, 114, 114);
+  margin-top: 0.5em;
 }
