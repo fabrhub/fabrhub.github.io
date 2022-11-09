@@ -1,3 +1,8 @@
+:root {
+  --enter-btn-width: 205px;
+  --enter-btn-height: 40px;
+}
+
 @font-face {
   font-family: panic;
   src: url(../font/Panic.ttf);
@@ -55,10 +60,37 @@
   color: rgb(67, 150, 71);
   border: none;
   padding: 10px 20px;
-  margin: 1em;
   font-size: 20px;
   font-family: vga;
   cursor: pointer;
+
+  position: absolute;
+  width: var(--enter-btn-width);
+  height: var(--enter-btn-height);
+  animation: moveX 20s linear 0s infinite alternate, moveY 34s linear 0s infinite alternate;
+}
+
+@keyframes moveX {
+  0% {
+    left: 0;
+  }
+  50% { 
+    left: calc(100% - var(--enter-btn-width)); 
+   }
+  100% {
+    left: 0;     
+  }
+}
+@keyframes moveY {
+  0% {
+    top: 0;
+  }
+  50% { 
+    top: calc(100% - var(--enter-btn-height)); 
+   }
+  100% {
+    top: 0;     
+  }
 }
 
 /* blog menu home page */
