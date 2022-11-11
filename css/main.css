@@ -114,6 +114,9 @@ body{
   font-family: vga;
   font-size: 1.3em;
 }
+.list{
+  max-width: 80%;
+}
 
 /* article template */
 .article{
