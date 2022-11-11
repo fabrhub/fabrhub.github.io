@@ -98,6 +98,13 @@ body{
   }
 }
 
+
+.container-wrapper-body{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
 /* blog menu home page */
 .blog-menu{
   display: flex;
@@ -105,7 +112,7 @@ body{
   align-items: center;
   width: 100vw;
   font-family: vga;
-  font-size: 1.5em;
+  font-size: 1.3em;
 }
 
 /* article template */
@@ -115,6 +122,9 @@ body{
   flex-direction: column;
   font-family: source-serif-pro, Georgia, Cambria, "Times New Roman", Times, serif;
   font-size: 1.3em;
+}
+.article-header{
+  width: 90%;
 }
 .title {
   font-family: vga;
@@ -141,7 +151,7 @@ body{
   line-height: 1.5em;
 }
 .btn-icon{
-  height: 2em;
+  height: 1.3em;
   margin: 0.5em;
 }
 .img-full-width{
@@ -161,7 +171,7 @@ figcaption{
   padding-bottom: 1em;
   margin-top: 1.5em;
 }
-.push{
+.push-to-right{
   margin-left: auto;
 }
 
@@ -205,4 +215,15 @@ figcaption{
 .tooltip:hover .tooltiptext {
   visibility: visible;
   opacity: 1;
+}
+
+/* media queries */
+/* da laptop in su */
+@media (min-width: 1025px) {
+  .article{
+    max-width: 1000px
+  }
+  .blog-menu{
+    max-width: 1000px;
+  }
 }
