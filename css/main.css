@@ -186,6 +186,24 @@ h2{
   margin-bottom: 0.8em;
 }
 
+.sketchfab-embed-wrapper{
+  width: 90%;
+  height: 96vw;
+  max-height: 600px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.sketchfab-embed-wrapper > iframe{
+  width: 100%;
+  height: 100%;
+}
+model-viewer{
+  width: 90%;
+  height: 96vw;
+  max-height: 600px;
+}
+
 .footer{
   width: 90%;
   border-top: 1px solid rgb(41, 41, 41);
