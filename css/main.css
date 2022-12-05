@@ -140,8 +140,11 @@ body{
   margin: 0.2em 1em 0.2em 1em;
 }
 .subtitle{
+  text-align: center;
   font-family: source-serif-pro-italic;
   color: rgb(114, 114, 114);
+  margin-left: 1em;
+  margin-right: 1em;
 }
 .info{
   font-size: 0.8em;
@@ -174,6 +177,8 @@ img {
 }
 .img-full-width{
   width: 90%;
+  margin-top: 0.5em;
+  margin-bottom: 0.5em;
 }
 figcaption{
   font-size: 0.7em;
