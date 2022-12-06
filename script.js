@@ -5,6 +5,7 @@ if (underConstruction){
 }
 
 function copyToClipboard() {
+  // TODO: not working
   navigator.clipboard.writeText(window.location.href);
   const tooltip = document.getElementById("copy-link-tooltip");
   tooltip.innerHTML = "Link Copied"
