@@ -122,6 +122,12 @@ body{
   font-family: source-serif-pro-italic;
   color: #dddddd;
 }
+.language-note{
+  font-size: 0.5em;
+  font-family: source-serif-pro;
+  color: #bbbbbb;
+  margin-left: 1em;
+}
 .under-the-page{
   z-index: -1;
   position: absolute;
@@ -189,6 +195,7 @@ body{
   font-family: vga;
   font-size: 2.2em;
   margin: 0.2em 1em 0.2em 1em;
+  text-align: center;
 }
 .subtitle{
   text-align: center;
@@ -212,10 +219,38 @@ body{
   color: #292929;
   line-height: 1.5em;
 }
+.ul-normal-paragraph-text{
+  font-size: 0.9em;
+  width: 100%;
+  padding: 0em 1.2em 0em 2.2em; ;
+  color: #292929;
+  line-height: 1.5em;
+}
+.quote{
+  font-size: 0.8em;
+  font-family: source-serif-pro-italic;
+  width: 100%;
+  padding: 0em 4em 0em 1em;
+  margin-left: 3.4em;
+  color: #292929;
+  line-height: 1.4em;
+  border-left: 0.2em solid #525252;
+  margin-top: 0.5em;
+  margin-bottom: 0.5em;
+}
+.asterisk{
+  font-size: 1.5rem;
+  color: #000000;
+}
 .btn-icon{
   height: 1.3em;
   margin: 0.5em;
 }
+
+.one-em-spacer{
+  height: 1em;
+}
+
 /*make img not savable*/
 img {
   -webkit-touch-callout: none;
@@ -240,6 +275,12 @@ figcaption{
 h2{
   margin-top: 0.8em;
   margin-bottom: 0.8em;
+}
+h6{
+  width: 100%;
+  margin-top: 0.5em;
+  margin-bottom: 0.5em;
+  padding: 0em 1.6em;
 }
 
 .sketchfab-embed-wrapper{
