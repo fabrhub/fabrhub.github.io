@@ -191,6 +191,9 @@ body{
 header{
   width: 90%;
 }
+.header{
+  width: 90%;
+}
 .title {
   font-family: vga;
   font-size: 2.2em;
@@ -301,8 +304,10 @@ model-viewer{
   max-height: 600px;
 }
 
-.footer{
+footer{
   width: 90%;
+}
+footer > .footer{
   border-top: 1px solid rgb(41, 41, 41);
   display: flex;
   padding-top: 1em;
