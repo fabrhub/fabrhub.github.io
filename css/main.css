@@ -118,10 +118,16 @@ body{
   max-width: 80%;
 }
 .disclaimer{
-  font-size: 0.5em;
+  font-size: 0.65rem;
   font-family: source-serif-pro-italic;
   color: #dddddd;
 }
+.disclaimer > .attribution{
+  font-size: 0.65rem;
+  font-family: source-serif-pro-italic;
+  color: #dddddd;
+}
+
 .language-note{
   font-size: 0.5em;
   font-family: source-serif-pro;
