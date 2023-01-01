@@ -4,6 +4,7 @@
 	<title>fabriminal</title>
   <meta name="theme-color" content="#000" />
   <link rel="icon" type="image/x-icon" href="../assets/favicon.ico">
+  <meta name="viewport" content="user-scalable=no"> 
 	<style>
 		/* Add some styling for the body element */
 		body {
@@ -13,6 +14,10 @@
 			margin: 0;
 			padding: 0;
 		}
+
+    img {
+    pointer-events: none;
+    }
 
 		/* Add some styling for the header element */
 		header {
@@ -34,6 +39,15 @@
 			padding: 20px;
 			text-align: center;
 		}
+
+    .notice{
+      font-size: 0.8rem;
+      color: rgb(0, 0, 0);
+    }
+
+    a{
+      color: rgb(0, 0, 0);
+    }
 
 		/* Add some responsive styling */
 		@media (max-width: 600px) {
@@ -57,7 +71,9 @@
 		<p>In the end, Aria emerged victorious, and the kingdom rejoiced. She returned home to the cheers of the people, hailed as a hero and celebrated by all.</p>
 	</main>
 	<footer>
-		<p>The end</p>
+		<h2>The end</h2>
+    <p class="notice"><b>Notice from the creator:</b> this page is written by an artificial intelligence - <b>&copy; all rights belong to the creator.</b></p>
+    <p>If you want to learn more <a href="../assets/fabriminal-studio-ai-article-creation.pdf" download="fabriminal-studio-fantasy-tale-ai-creation">download</a> this pdf document.</p>
 	</footer>
 </body>
 </html>
