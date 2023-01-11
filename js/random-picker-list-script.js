@@ -1,14 +1,15 @@
 let itemLists = [];
 
 document.addEventListener("DOMContentLoaded", function(){
-  itemLists = JSON.parse(localStorage.getItem("itemLists")) || [];
   writeInsertedItemsList();
 });
+
+// BUTTONS
 
 function addItemButtonClicked() {
   item = document.getElementById("input-text-item").value;
   if (item != "") {
-    itemLists = JSON.parse(localStorage.getItem("itemLists")) || [];
+    fetchDatafromLocalStorage();
     itemLists.push(item);
     localStorage.setItem("itemLists", JSON.stringify(itemLists));
     document.getElementById("input-text-item").value = "";
@@ -19,20 +20,23 @@ function addItemButtonClicked() {
 function clearItemButtonClicked() {
   localStorage.clear();
   writeInsertedItemsList();
+  clearExtractedItem();
 }
 
-function extractItem() {
-  itemLists = JSON.parse(localStorage.getItem("itemLists")) || [];
+function extractItemButtonClicked() {
+  fetchDatafromLocalStorage();
   if (itemLists.length == 0) {
-    document.getElementById("extracted-item").innerHTML = "-";
+    clearExtractedItem();
     return;
   }
   let randomItem = itemLists[Math.floor(Math.random() * itemLists.length)];
   document.getElementById("extracted-item").innerHTML = randomItem;
 }
 
+// END BUTTONS
+
 function writeInsertedItemsList(){
-  itemLists = JSON.parse(localStorage.getItem("itemLists")) || [];
+  fetchDatafromLocalStorage();
   document.getElementById("output-ul").innerHTML = "";
   if (itemLists.length > 0) {
     for (let i = 0; i < itemLists.length; i++) {
@@ -42,4 +46,12 @@ function writeInsertedItemsList(){
       document.getElementById("output-ul").appendChild(itemLi);
     }
   }
+}
+
+function fetchDatafromLocalStorage() {
+  itemLists = JSON.parse(localStorage.getItem("itemLists")) || [];
+}
+
+function clearExtractedItem() {
+  document.getElementById("extracted-item").innerHTML = "-";
 }
