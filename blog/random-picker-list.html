@@ -6,12 +6,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no"> 
   <link rel="icon" type="image/x-icon" href="../assets/favicon.ico">
   <link rel="stylesheet" href="../css/random-picker-list-style.css">
-  <script src="../common-html/include-commons.js"></script>
   <meta name="theme-color" content="#000" />
   <title>fabriminal</title>
 </head>
 <body>
   <div class="content">
+
     <div class="spacer"></div>
     <h1>Random Picker <span style="font-size: 1rem;">from</span> List</h1>
     <div class="spacer"></div>
@@ -23,7 +23,46 @@
         <p>for info</p>
       </div>  
     </div>
+
     <div class="spacer"></div>
+    <!--
+    <div class="spacer"></div>
+    <h2>Insert items <span style="font-size: 1rem;">one item each line</span></h2>
+    <div class="spacer"></div>
+    <textarea class="text-area-items"></textarea>
+    -->
+    <div class="spacer"></div>
+
+    <h2>Insert item</h2>
+    <div class="spacer"></div>
+    <div class="input">
+      <input type="text" class="input-text-item" id="input-text-item">
+      <button class="icon-button" onclick="addItemButtonClicked()"><img src="../assets/plus-square-svgrepo-com.svg"></button>
+    </div>
+
+    <div class="output">
+      <ul>
+        <li>item1</li>
+        <li>item2</li>
+        <li>item2</li>
+      </ul>
+    </div>
+
+    <button class="icon-button" onclick="clearItemButtonClicked()"><img src="../assets/trash-03-svgrepo-com.svg"></button>
+
+    <div class="spacer"></div>
+
+    <button class="button-simple" onclick="extractItem()">Extract</button>
+
+    <div style="height: 2rem;"></div>
+
+    <h2>Extracted item</h2>
+    <div class="spacer"></div>
+    <p class="extracted-item">itemX</p>
+
+    <div style="height: 3rem;"></div>
   </div>
+
+  <script src="../js/random-picker-list-script.js"></script>
 </body>
 </html>

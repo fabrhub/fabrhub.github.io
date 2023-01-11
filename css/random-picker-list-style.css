@@ -55,6 +55,66 @@ h1{
   transform: rotate(-45deg);
 }
 
+/*
+.text-area-items{
+  resize: none;
+  width: 80%;
+  max-width: 300px;
+  aspect-ratio: 1 / 1;
+  border: none;
+  font-size: 1.2rem;
+  padding: 1rem;
+  font-family: 'Fredoka One', cursive;
+}
+*/
+
+.input{
+  display: flex;
+}
+.input-text-item{
+  width: 100%;
+  max-width: 300px;
+  height: 2rem;
+  border: none;
+  border-radius: 0.4rem;
+  font-size: 1.2rem;
+  padding: 1rem;
+  font-family: 'Fredoka One', cursive;
+}
+.icon-button{
+  all: unset;
+  cursor: pointer;
+  height: 2rem;
+  width: 2rem;
+}
+.icon-button > img {
+  height: inherit;
+  width: inherit;
+}
+
+.output{
+  margin: 2rem;
+  width: 80%;
+  max-width: 215px;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.button-simple{
+  all: unset;
+  cursor: pointer;
+  font-family: 'Fredoka One', cursive;
+  background-color: black;
+  color: white;
+  border-radius: 1rem;
+  padding: 1rem;
+}
+
+.extracted-item{
+  font-size: 3rem;
+}
+
 /* media queries */
 /* da laptop in su */
 @media (min-width: 800px) {
