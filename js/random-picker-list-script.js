@@ -1,7 +1,10 @@
 let itemLists = [];
+let onlinePeople;
 
 document.addEventListener("DOMContentLoaded", function(){
   writeInsertedItemsList();
+  onlinePeople = Math.floor(Math.random() * 100) + Math.floor(Math.random() * 1000);
+  document.getElementById("online-people").innerHTML = "online people: " + onlinePeople;
 });
 
 // BUTTONS
