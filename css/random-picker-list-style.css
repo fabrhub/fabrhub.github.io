@@ -1,0 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300&display=swap');
+
+*, *:before, *:after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body{
+  width: 100vw;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  font-family: 'Fredoka One', cursive;
+  padding: 0rem 1rem;
+  background-color:rgb(249, 241, 230);
+}
+.content{
+  width: 100%;
+  min-height: inherit;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+}
+
+h1{
+  font-size: 4rem;
+}
+
+.spacer{
+  height: 1rem;
+}
+
+.adv-space{
+  width: 75%;
+  aspect-ratio: 1 / 1; 
+  max-width: 275px;
+  min-width: fit-content;
+  border-style: solid;
+  border-radius: 1rem;
+  border-width: 1px;
+  border-color: rgb(204, 204, 204);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  color: rgb(204, 204, 204);
+  font-family: 'Quicksand', sans-serif;
+}
+.adv-space > div {
+  transform: rotate(-45deg);
+}
+
+/* media queries */
+/* da laptop in su */
+@media (min-width: 800px) {
+  .content{
+    max-width: 800px
+  }
+}

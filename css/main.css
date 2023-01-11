@@ -115,7 +115,7 @@ body{
   font-size: 1.3em;
 }
 .list{
-  max-width: 80%;
+  width: 75%;
 }
 .disclaimer{
   font-size: 0.65rem;
