@@ -22,3 +22,13 @@ body{
 
   color: white;
 }
+
+button{
+  all: unset;
+  cursor: pointer;
+}
+
+a{
+  all: unset;
+  cursor: pointer;
+}
