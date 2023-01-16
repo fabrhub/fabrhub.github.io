@@ -4,6 +4,7 @@ if (underConstruction){
   document.getElementsByClassName("under-construction")[0].style.display = "flex";
 }
 
+/*
 function copyToClipboard() {
   // TODO: not working
   navigator.clipboard.writeText(window.location.href);
@@ -13,3 +14,4 @@ function copyToClipboard() {
     tooltip.innerHTML = "Copy Link to Clipboard"
   }, 3000 );
 }
+*/
