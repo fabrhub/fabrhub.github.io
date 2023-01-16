@@ -58,3 +58,10 @@ function fetchDatafromLocalStorage() {
 function clearExtractedItem() {
   document.getElementById("extracted-item").innerHTML = "-";
 }
+
+/* 
+  TODO : 
+  - when click enter hey execute add function
+  - when extracted item delete from list if checkbox "automatically delete extracted item"
+  - delete item button near item to delete only one particular item
+*/
