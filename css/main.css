@@ -254,9 +254,14 @@ header{
   font-size: 1.5rem;
   color: #000000;
 }
+
+.icon-a-button{
+  all: unset;
+  cursor: pointer;
+}
 .btn-icon{
   height: 1.3em;
-  margin: 0.5em;
+  margin-top: 0.5em;
 }
 
 .one-em-spacer{
