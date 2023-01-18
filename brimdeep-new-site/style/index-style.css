@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans&display=swap');
 
 *, *:before, *:after {
   margin: 0;
@@ -16,12 +17,71 @@ button {
   cursor: pointer;
 }
 
+h1,h2,h3,h4,h5,h6,p,span,li,ul,ol,button,a {
+  font-weight: normal;
+}
+
 body {
   width: 100vw;
-  height: 100vh;
   overflow-x: hidden;
   display: flex;
   align-items: center;
   flex-direction: column;
-  font-family: 'Space Mono', monospace;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.black {
+  background-color: #000;
+  color: #fff;
+}
+.white {
+  background-color: #fff;
+  color: #000;
+}
+
+.section{
+  width: 100%;
+  min-height: 10rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.content {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 8rem 0.5rem;
+}
+
+.logo{
+  width: 100%;
+}
+
+.col50{
+  width: 50%;
+  min-width: 350px;
+  display: flex;
+  align-items: right;
+  justify-content: center;
+  flex-direction: column;
+  padding: 0 1rem;
+}
+
+.text-marquee{
+  font-size: 5rem;
+  font-weight: 800;
+  font-style: italic;
+}
+
+
+/* media queries */
+/* da laptop in su */
+@media (min-width: 1200px) {
+  .content{
+    max-width: 1200px
+  }
 }
