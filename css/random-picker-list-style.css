@@ -7,6 +7,11 @@
   box-sizing: border-box;
 }
 
+a {
+  all: unset;
+  cursor: pointer;
+}
+
 body{
   width: 100vw;
   min-height: 100vh;
@@ -117,6 +122,14 @@ h1{
 
 #extracted-item{
   font-size: 3rem;
+}
+
+.go-back-link{
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 1rem;
+  font-size: 1.2rem;
 }
 
 /* media queries */

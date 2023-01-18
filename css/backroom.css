@@ -47,3 +47,11 @@ a{
   cursor: pointer;
   font-size: 4rem;
 }
+
+.go-back-link{
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding-left: 0.6rem;
+  padding-top: 0.2rem;
+}
