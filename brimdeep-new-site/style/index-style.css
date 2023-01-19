@@ -1,5 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&display=swap');
 
 *, *:before, *:after {
   margin: 0;
@@ -60,7 +60,13 @@ body {
 .logo{
   width: 100%;
 }
-
+.logo-small{
+  width: 100%;
+  max-width: 8rem;
+}
+ .svg-white{
+  filter: brightness(0) invert(1);
+ }
 .col50{
   width: 50%;
   min-width: 350px;
@@ -71,8 +77,8 @@ body {
 }
 
 .text-marquee{
-  font-size: 5rem;
-  font-weight: 800;
+  font-size: 4rem;
+  font-weight: 700;
   font-style: italic;
 }
 
@@ -85,7 +91,57 @@ body {
   margin-top: 0.3em;
   margin-bottom: 0.8em;
 }
+.m-t{
+  margin-top: 0.3em;
+}
+.m-b{
+  margin-bottom: 0.8em;
+}
 
+.one-rem-spacer{
+  height: 1rem;
+}
+.three-rem-spacer{
+  height: 3rem;
+}
+.mobile-three-rem-spacer{
+  height: 3rem;
+}
+
+.subtitle{
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.type-writer-container{
+  width: fit-content;
+}
+.type-writer-text{
+  width: fit-content;
+  font-family: 'Space Mono', monospace;
+  border-right: 5px solid;
+  white-space: nowrap;
+  overflow: hidden;
+  line-height: 1.4;
+  animation: 
+    typing 3s steps(8),
+    blink-caret .75s step-end infinite;
+}
+
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+@keyframes blink-caret {
+  from, to { border-color: transparent }
+  50% { border-color: #fff; }
+}
+
+.big-text{
+  font-size: 2.4rem; 
+  text-align: center;
+}
 
 /* media queries */
 /* da laptop in su */
@@ -95,5 +151,11 @@ body {
   }
   .main-title-text{
     font-size: 5rem;
+  }
+  .mobile-one-rem-spacer{
+    height: 0rem;
+  }
+  .subtitle{
+    font-size: 2.5rem;
   }
 }
