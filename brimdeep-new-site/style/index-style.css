@@ -65,9 +65,8 @@ body {
   width: 50%;
   min-width: 350px;
   display: flex;
-  align-items: right;
-  justify-content: center;
   flex-direction: column;
+  justify-content: center;
   padding: 0 1rem;
 }
 
@@ -77,11 +76,24 @@ body {
   font-style: italic;
 }
 
+.main-title-text{
+  font-size: 3.5rem;
+  line-height: 1;
+}
+
+.m-t-b{
+  margin-top: 0.3em;
+  margin-bottom: 0.8em;
+}
+
 
 /* media queries */
 /* da laptop in su */
 @media (min-width: 1200px) {
   .content{
     max-width: 1200px
+  }
+  .main-title-text{
+    font-size: 5rem;
   }
 }
