@@ -14,9 +14,25 @@
         margin: 0;
         overflow: hidden;
       }
+      a{
+        all: unset;
+        cursor: pointer;
+      }
+      .go-back-link{
+        position: absolute;
+        top: 0;
+        left: 0;
+        padding-left: 0.6rem;
+        padding-top: 0.2rem;
+        font-size: 2rem;
+        font-family: monospace;
+        z-index: 1;
+        color: white;
+      }
     </style>
   </head>
   <body>
+    <div class="go-back-link"><a href="./index.html"><span>&#60;</span></a></div>
     <canvas id="c"></canvas>
     <script type="module">
       import * as THREE from "../3D/modules/three.module.js";

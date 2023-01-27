@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/x-icon" href="../assets/favicon.ico">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>fabriminal</title>
+    <style>
+        body{
+            margin: 0;
+            width: 100vw;
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            font-family: monospace;
+            background-color: rgb(247, 236, 194);
+            font-size: 1.4em;
+            line-height: 1.5;
+        }
+        body > div {
+            width: 80%;
+            text-align: center;
+        }
+        code{
+            background-color: rgb(203, 203, 203);
+            padding: 0.5rem;
+            display: block;
+            width: 100%;
+        }
+        .copyright{
+          color: gray;
+          font-size: 0.8em;
+        }
+        a{
+          all: unset;
+          cursor: pointer;
+        }
+        .go-back-link{
+          width: fit-content;
+          position: absolute;
+          top: 0;
+          left: 0;
+          padding-left: 0.6rem;
+          padding-top: 0.2rem;
+          font-size: 2rem;
+          font-family: monospace;
+          z-index: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="go-back-link"><a href="./index.html"><span>&#60;</span></a></div>
+    <div>
+        <h1>The proper way to import and use Threejs.</h1>
+        <p>If you are struggling with Threejs import and aking you why the f*** this does not work you are in the right place</p>
+        <code>
+            import * as THREE from 'three';
+        </code>
+        <p>Do not worry. We will make it works.</p>
+        <h2>Step1</h2>
+        <p>
+            You have to install Nodejs and npm, going on the Nodejs Website to download the installer. 
+            After the installation procedure you will have both installed. This step must be executed only once, it is not necessary to do
+            this all the time. If have already installed proceed.
+        </p>
+        <p>To check if both are installed open a terminal and run</p>
+        <p>node -v</p>
+        <p>npm -v</p>
+        <p>Should see the versions.</p>
+        <p>
+            Then you can create a folder where will be created your project.
+            For creating the project and import Threejs in the correct way we need to use some "build tool" or "bundler".
+            There are many, for semplicity choose Vite.
+        </p>
+        <h2>Step2</h2>
+        <p>Now open the folder with VSCode and open a terminal inside VSCode.
+            As we have installed npm now we can run in the terminal</p>
+        <code>npm create vite@latest</code>
+        <p>Note: this command is taken from Vite documentation, go on the website to double check if it is still correct.</p>
+        <p>Choose Vanilla Javascript, follow the procedure, put name of the app and this will create another sub folder containing all the
+            files of your project.
+        </p>
+        <p>Now finally we can navigate inside this newly created folder and run
+        </p>
+        <code>npm install three</code>
+        <p>This will create a folder three inside node_modules</p>
+        <h2>Step3</h2>
+        <p>We are almost done. Now we can run</p>
+        <code>npm run dev</code>
+        <p>This give us a link where can see our app, that is served locally on our machine.</p>
+        <p>Note that if you are using XAMPP for local server and navigate through localhost to the directory of the project it will 
+          not works, this is a part to understand better.*
+        </p>
+        <h2>Step4</h2>
+        <p>Now delete the boilerplate code inside style.css, main.js, and index.html and use this files to create you app</p>
+        <p>In the main.js file we can now finally and succesfully use</p>
+        <code>
+            import * as THREE from 'three';
+        </code>
+        or
+        <code>
+            import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+        </code>
+        <p>import all other things as we see in the documentation of Threejs and write all code related to Threejs.</p>
+        <p>Now is our build tool Vite that takes care to resolve and keep track of the dependencies of our app, we can just use
+            the import statment as we see in the documentation.
+        </p>
+        <p>All should work as expected. :)</p>
+        <p><span class="copyright">&#169;fabriminal.studio</span> </p>
+    </div>
+</body>
+</html>
