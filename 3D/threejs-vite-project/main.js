@@ -1,6 +1,12 @@
-import './style.css'
+import './style.css';
 
-import './style.css'
+/*
+ TODO: 
+ make it responsive
+ import other things like gltf loader and orbit controls
+ make postprocessing using standar library of threejs or third part postprocessing library (godrays, bloom, FXAA, etc)
+*/
+
 
 import * as THREE from 'three';
 
