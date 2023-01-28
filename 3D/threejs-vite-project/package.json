@@ -1,14 +1,18 @@
 {
   "name": "threejs-vite-project",
+  "homepage": "https://fabriminal.studio/3D/threejs-vite-project/",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d dist",
     "preview": "vite preview"
   },
   "devDependencies": {
+    "gh-pages": "^5.0.0",
     "vite": "^4.0.0"
   },
   "dependencies": {
