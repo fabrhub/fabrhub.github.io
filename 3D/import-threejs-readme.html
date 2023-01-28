@@ -93,8 +93,50 @@
         <code>npm run dev</code>
         <p>This give us a link where can see our app, that is served locally on our machine.</p>
         <p>Note that if you are using XAMPP for local server and navigate through localhost to the directory of the project it will 
-          not works, this is a part to understand better.*
+          not works, and if you commit and push it will does not work on github pages too, this is a part to understand better.*
         </p>
+        <div style="font-size: 0.7rem; width: 70%; color: gray;">
+        <p>UPDATE: to deploy correctly the app created using Vite to github pages I found a comment on a blog article sayng this:</p>
+        <p>
+          Add: base: "/repo-name/", to vite.config.js, <br>
+          <code>npm install gh-pages --save-dev</code>
+          add to package.json
+        </p>
+        <code> 
+          "homepage": "https://-username-.github.io/repo-name/",<br>
+          ...<br>
+          "scripts": {<br>
+          ...<br>
+          "build": "vite build",<br>
+          "predeploy": "npm run build",<br>
+          "deploy": "gh-pages -d dist",<br>
+          ...<br>
+        </code>
+        <p>and then run command <code>npm run deploy</code>to keep it simple.</p>
+        <p>then another users:</p>
+        <p>
+          For a custom domain, change
+          in vite.config.js
+          base: "/"
+          and in package.json
+          "homepage": "your-custom-domain"
+        </p>
+        <p>In my case your-custom-domain is https://fabriminal.studio/3D/threejs-vite-project/dist/index.html </p>
+        <p>I have deleted dist from the .gitignore from the project folder of the vitejs app.</p>
+        <p>Since I haven't the vite.config.js file, I created it and inserted only this</p>
+        <code>
+          import { defineConfig } from 'vite'<br>
+
+          export default defineConfig({<br>
+            base: './',<br>
+          })<br>
+        </code>
+        <p>following this steps works from XAMPP localhost server too.</p>
+        <p>this created me another branch in the repo calle gh-pages with only the content of the dist folder generated after 
+          the running of the two npm commands.
+        </p>
+        </div>
+        <div style="font-size: 2rem; font-family: Verdana, Geneva, Tahoma, sans-serif; color: green">I'm actually thinking that the best option is to use CDN to import threejs :D</div>
         <h2>Step4</h2>
         <p>Now delete the boilerplate code inside style.css, main.js, and index.html and use this files to create you app</p>
         <p>In the main.js file we can now finally and succesfully use</p>
