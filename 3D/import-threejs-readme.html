@@ -24,6 +24,9 @@
         body > div {
             width: 80%;
             text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
         code{
             background-color: rgb(203, 203, 203);
@@ -61,6 +64,8 @@
             import * as THREE from 'three';
         </code>
         <p>Do not worry. We will make it works.</p>
+        <h1>JUMP DIRECTLY TO THE CONSLUSION AT THE END OF THE PAGE</h1>
+        <h1>-----</h1>
         <h2>Step1</h2>
         <p>
             You have to install Nodejs and npm, going on the Nodejs Website to download the installer. 
@@ -154,8 +159,17 @@
             the import statment as we see in the documentation.
         </p>
         <p>All should work as expected. :)</p>
-        <h1>Considerations</h1>
-        <p>nothing, use a bundler like Vite, it will ensure fast chargin of the page.</p>
+        <h1>-----</h1>
+        <h1>Considerations and Conclusions</h1>
+        <p>I tried to install threejs in an empty directory with <code>npm install three</code> command and then import the files created in the new node_modules dir, directly with 
+          relative paths using a script tag type=importmap (it is related to something ES6 module I read online) in the head tag.
+          (Today feb 2023)It works and I can use the same code of the imports of the threejs documentation. I think so far this is the best way
+          even if I read online that is not recommanded to import directly the files ¯\_(ツ)_/¯ and it is better to use a bundlers they say (for sure there is something more but I want 
+          things works without overcomplicating stuffs). 
+          Threejs from npm without bundler is the solution that, so far after all my tests, works for me. No errors in the console and fast loading 
+          like the solution with the bundler (importing threejs with CDN was slow) but 
+          with the advantage of no pain for deploy and make it works in the server, unlike vitejs bundler.
+        </p>
         <p><span class="copyright">&#169;fabriminal.studio</span> </p>
     </div>
 </body>
