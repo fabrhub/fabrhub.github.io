@@ -55,17 +55,26 @@
     .go-back-link > a {
       border: none;
     }
+    .playground-link{
+      position: absolute;
+      bottom: 0;
+      margin-bottom: 1rem;
+    }
+    .playground-link > a {
+      all: unset;
+      cursor: pointer;
+      color: gray;
+      font-size: 0.7em;
+    }
   </style>
 </head>
 <body>
   <div class="go-back-link"><a href="../backroom.html"><span>&#60;</span></a></div>
   <div>
-    <a href="./brimdeep-headquarter.html">-> Brimdeep Headquarter (HQ)</a>
-    <a href="./brimdeep-headquarter-post-processing.html">-> Brimdeep Headquarter - Post Processing Test (To delete eventually)</a><br>
-    <a href="./import-threejs-readme.html">-> How to import Threejs</a>
-    <a href="./threejs-vite-project/dist/index.html">-> Threejs from npm with Vitejs bundler</a>
-    <a href="./threejs-npm/threejs-npm.html">-> Threejs from npm without bundler</a>
-    <a href="./threejs-from-CDN.html">-> Threejs from CDN</a>
+    <h1>3D</h1>
+    <h3>Choose your universe:</h3>
+    <a href="#">-> New</a>
+    <div class="playground-link"><a href="./playground-lab/playground-index.html">Playground Lab - tests</a></div>
   </div>
 </body>
 </html>

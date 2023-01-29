@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no"> 
+  <link rel="icon" type="image/x-icon" href="../../assets/favicon.ico">
+  <meta name="theme-color" content="#000" />
+  <title>fabriminal</title>
+  <style>
+    *, *:before, *:after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body{
+      width: 100vw;
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      font-family: monospace;
+      background-color: rgb(22, 22, 22);
+      color: rgb(89, 220, 89);
+      font-size: 1em;
+      line-height: 1.5;
+    }
+    body > div {
+      width: 80%;
+      display: flex;
+      
+      flex-direction: column;
+    }
+    a, button { 
+      all: unset;
+      cursor: pointer;
+    }
+    a{
+      border-style: solid;
+      border-width: 1px;
+      border-color: rgb(89, 220, 89);
+    }
+    .go-back-link{
+      width: fit-content;
+      position: absolute;
+      top: 0;
+      left: 0;
+      padding-left: 0.6rem;
+      padding-top: 0.2rem;
+      font-size: 2rem;
+      z-index: 1;
+    }
+    .go-back-link > a {
+      border: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="go-back-link"><a href="../index.html"><span>&#60;</span></a></div>
+  <div>
+    <h1>Playground Lab - Tests</h1>
+    <h3>There is no easter egg here, go away.</h3>
+    <a href="./brimdeep-headquarter.html">-> Brimdeep Headquarter (HQ)</a>
+    <a href="./brimdeep-headquarter-post-processing.html">-> Brimdeep Headquarter - Post Processing Test (To delete)</a><br>
+    <a href="./import-threejs-readme.html">-> How to import Threejs - README NOTES</a>
+    <a href="./threejs-vite-project/dist/index.html">-> Threejs from npm with Vitejs bundler</a>
+    <a href="./threejs-npm/threejs-npm.html">-> Threejs from npm without bundler</a>
+    <a href="./threejs-from-CDN.html">-> Threejs from CDN</a>
+  </div>
+</body>
+</html>
