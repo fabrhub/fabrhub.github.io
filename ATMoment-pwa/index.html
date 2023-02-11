@@ -33,7 +33,7 @@
     body{
       position: fixed; left: 0; top: 0; right: 0; bottom: 0;
       width: 100vw;
-      height: 98vh;
+      height: 100vh;
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -94,62 +94,25 @@
       border-radius: 50%;
       z-index: 1;
     }
+    #debug-message{
+      position: absolute;
+      top: 2rem;
+      left: 2rem;
+      z-index: 1;
+      color: gray;
+      font-size: 0.7rem;
+    }
   </style>
 </head>
 <body>
 
   <div class="screen1">
     <div class="margin-spacer"></div>
-    <h2 class>Sei vincino a</h2>
+    <h2 class>Sei vicino a</h2>
 
     <div class="list-wrapper">
       <div class="stops-list">
 
-        <button class="card">
-          <span>FERMATA</span>
-          <h1>12676</h1>
-          <span>></span> 
-        </button>
-        <button class="card">
-          <span>FERMATA</span>
-          <h1>32456</h1>
-          <span>></span> 
-        </button>
-        <button class="card">
-          <span>FERMATA</span>
-          <h1>22345</h1>
-          <span>></span> 
-        </button>
-        <button class="card">
-          <span>FERMATA</span>
-          <h1>12676</h1>
-          <span>></span> 
-        </button>
-        <button class="card">
-          <span>FERMATA</span>
-          <h1>32456</h1>
-          <span>></span> 
-        </button>
-        <button class="card">
-          <span>FERMATA</span>
-          <h1>22345</h1>
-          <span>></span> 
-        </button>
-        <button class="card">
-          <span>FERMATA</span>
-          <h1>12676</h1>
-          <span>></span> 
-        </button>
-        <button class="card">
-          <span>FERMATA</span>
-          <h1>32456</h1>
-          <span>></span> 
-        </button>
-        <button class="card">
-          <span>FERMATA</span>
-          <h1>22345</h1>
-          <span>></span> 
-        </button>
         <button class="card">
           <span>FERMATA</span>
           <h1>12676</h1>
@@ -171,13 +134,20 @@
       </div>
     </div>
   
-    <button class="radar-btn"><img src="radar-area.svg"></button>
+    <button class="radar-btn" onclick="radarButtonClicked()"><img src="radar-area.svg"></button>
+    <p id="debug-message">Debug message: </p>
     
   </div>
   
   <script>
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./service-worker.js');
+    }
+
+    function radarButtonClicked(){
+      console.log("radar");
+      let paragraph = document.getElementById("debug-message");
+      paragraph.innerHTML = paragraph.innerText + " position";
     }
   </script>
 </body>
