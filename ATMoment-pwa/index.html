@@ -15,35 +15,11 @@
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Raleway&display=swap');
     @import url('https://fonts.googleapis.com/css2?family=DM+Mono&display=swap');
-    body{
+
+    *, *:before, *:after {
       margin: 0;
-      width: 100vw;
-      min-height: 100vh;
-      overflow-x: hidden;
-      font-family: 'Raleway', sans-serif;
-      background-color: #ebebeb;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-direction: column;
-    }
-    .overlay{
-      width: 100vw;
-      height: 100vh;
-      z-index: 1;
-      position: absolute;
-      display: flex;
-      justify-content: center;
-    }
-    .radar-btn{
-      position: fixed;
-      bottom: 3rem;
-      right: 3rem;
-      background-color: #ef8c00;
-      border-radius: 50%;
-    }
-    .logo{
-      height: 10rem;
+      padding: 0;
+      box-sizing: border-box;
     }
     button, a {
       all: unset;
@@ -53,8 +29,36 @@
     button > img{
       height: 2rem;
     }
-    .stops-list{
+
+    body{
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      font-family: 'Raleway', sans-serif;
+      background-color: #ebebeb;
+    }
+    .screen1{
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+    }
+    .screen1 > h2 {
+      margin-top: 5em;
+      margin-bottom: 1em;
+    }
+    .list-wrapper{
+      overflow-y: scroll;
       width: 80%;
+      display: flex;
+      justify-content: center;
+    }
+    .stops-list{
+      width: 100%;
+      padding: 15px;
     }
     .card{
       width: 100%;
@@ -76,42 +80,100 @@
       margin-top: 0.7rem;
       margin-bottom: 0.7rem;
     }
-    .spacer{
-      height: 4rem;
-    }
-    .big-spacer{
+
+    .height-spacer{
       height: 8rem;
+    }
+
+    .radar-btn{
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background-color: #ef8c00;
+      border-radius: 50%;
+      z-index: 1;
     }
   </style>
 </head>
 <body>
 
-  <div class="spacer"></div>
-  <div class="overlay">
+  <div class="screen1">
+    <div class="margin-spacer"></div>
+    <h2 class>Sei vincino a</h2>
+
+    <div class="list-wrapper">
+      <div class="stops-list">
+
+        <button class="card">
+          <span>FERMATA</span>
+          <h1>12676</h1>
+          <span>></span> 
+        </button>
+        <button class="card">
+          <span>FERMATA</span>
+          <h1>32456</h1>
+          <span>></span> 
+        </button>
+        <button class="card">
+          <span>FERMATA</span>
+          <h1>22345</h1>
+          <span>></span> 
+        </button>
+        <button class="card">
+          <span>FERMATA</span>
+          <h1>12676</h1>
+          <span>></span> 
+        </button>
+        <button class="card">
+          <span>FERMATA</span>
+          <h1>32456</h1>
+          <span>></span> 
+        </button>
+        <button class="card">
+          <span>FERMATA</span>
+          <h1>22345</h1>
+          <span>></span> 
+        </button>
+        <button class="card">
+          <span>FERMATA</span>
+          <h1>12676</h1>
+          <span>></span> 
+        </button>
+        <button class="card">
+          <span>FERMATA</span>
+          <h1>32456</h1>
+          <span>></span> 
+        </button>
+        <button class="card">
+          <span>FERMATA</span>
+          <h1>22345</h1>
+          <span>></span> 
+        </button>
+        <button class="card">
+          <span>FERMATA</span>
+          <h1>12676</h1>
+          <span>></span> 
+        </button>
+        <button class="card">
+          <span>FERMATA</span>
+          <h1>32456</h1>
+          <span>></span> 
+        </button>
+        <button class="card">
+          <span>FERMATA</span>
+          <h1>22345</h1>
+          <span>></span> 
+        </button>
+        
+        <div class="height-spacer"></div>
+
+      </div>
+    </div>
+  
     <button class="radar-btn"><img src="radar-area.svg"></button>
+    
   </div>
-
-  <h2>Sei vincino a</h2>
-  <div class="stops-list">
-    <button class="card">
-      <span>FERMATA</span>
-      <h1>12676</h1>
-      <span>></span> 
-    </button>
-    <button class="card">
-      <span>FERMATA</span>
-      <h1>32456</h1>
-      <span>></span> 
-    </button>
-    <button class="card">
-      <span>FERMATA</span>
-      <h1>22345</h1>
-      <span>></span> 
-    </button>
-  </div>
-
-  <div class="big-spacer"></div>
-  <!--pwa-->
+  
   <script>
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./service-worker.js');
