@@ -1,3 +1,10 @@
+/* in the manifest.json when working in localhost add 
+fabrhub.github.io/ 
+before the name of the subfolder app for the
+  "scope": "/fabrhub.github.io/random-picker-pwa/",
+  "start_url": "/fabrhub.github.io/random-picker-pwa/",
+  values, remove it before deploy*/
+
 importScripts(
   'https://storage.googleapis.com/workbox-cdn/releases/6.4.1/workbox-sw.js'
 );
