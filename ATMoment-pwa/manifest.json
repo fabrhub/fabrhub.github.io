@@ -1,8 +1,8 @@
 {
   "name": "ATMoment",
   "short_name": "ATMoment - Orari mezzi superficie Milano",
-  "scope": "/fabrhub.github.io/ATMoment-pwa/",
-  "start_url": "/fabrhub.github.io/ATMoment-pwa/",
+  "scope": "/ATMoment-pwa/",
+  "start_url": "/ATMoment-pwa/",
   "icons": [
     {
       "src": "icons/manifest-icon-192.maskable.png",
