@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no"> 
+  <link rel="icon" type="image/x-icon" href="../assets/favicon.ico">
+  <meta name="theme-color" content="#000" />
+  <title>fabriminal</title>
+  <!--pwa-->
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Raleway&display=swap');
+    body{
+      margin: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      font-family: 'Raleway', sans-serif;
+      background-color: #ebebeb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+    .logo{
+      height: 10rem;
+    }
+    .accent-color{
+      color: #ef8c00;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 class="accent-color">ATMoment</h1>
+  <img src="tram-icon.png" class="logo" alt="logo">
+
+
+  <!--pwa-->
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./service-worker.js');
+    }
+  </script>
+</body>
+</html>
