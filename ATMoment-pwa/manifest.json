@@ -3,6 +3,8 @@
   "short_name": "ATMoment - Orari mezzi superficie Milano",
   "scope": "/ATMoment-pwa/",
   "start_url": "/ATMoment-pwa/",
+  "name": "ATMoment - Orari mezzi superficie Milano",
+  "short_name": "ATMoment",
   "icons": [
     {
       "src": "icons/manifest-icon-192.maskable.png",
