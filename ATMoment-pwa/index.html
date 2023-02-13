@@ -59,18 +59,28 @@
       display: flex;
       justify-content: space-evenly;
       align-items: center;
+      flex-wrap: wrap;
       background: #ebebeb;
       box-shadow: -3px -3px 7px #ffffff, 3px 3px 5px #ceced1;
       border-radius: 15px;
       font-family: 'DM Mono', monospace;
     }
     .card > span{
-      font-size: 1rem;
+      font-size: 0.8rem;
     }
     .card > h1{
       color: #ef8c00;
+      font-size: 1.2rem;
       margin-top: 0.7rem;
       margin-bottom: 0.7rem;
+    }
+    .card > p {
+      font-size: 0.7rem;
+      margin-bottom: 0.8rem;
+      width: 100%;
+      text-align: center;
+      padding-left: 2.3rem;
+      padding-right: 2.3rem;
     }
 
     .height-spacer{
@@ -111,12 +121,13 @@
 
     <div class="list-wrapper">
       <div class="stops-list">
-
+        
         <!--filled with js
-
-        <div class="height-spacer"></div>-->
+            <div class="height-spacer"></div>
+        -->
 
       </div>
+      
     </div>
   
     <button class="radar-btn" onclick="radarButtonClicked()"><img src="radar-area.svg"></button>
@@ -137,8 +148,6 @@
       .then((response) => response.json())
       .then((json) => fermate = json);
     
-    
-
     // GEOLOCATION
     var position;
 
@@ -150,13 +159,11 @@
 
     function success(pos) {
         position = pos.coords;
-
         console.log('Your current position is:');
         console.log("Latitude : " + position.latitude);
         console.log("Longitude: " + position.longitude);
         console.log("More or less " + position.accuracy + " meters.");
         document.getElementById("debug-message").innerHTML =  "accuracy: " + position.accuracy + " meters";
-
         checkNearbyStops(position.latitude, position.longitude);
       }
 
@@ -165,22 +172,13 @@
     }
 
     function checkNearbyStops(lat, lon){
-      //console.log("TODO checkNearbyStops");
-      //console.log(fermate);
-      //console.log(fermate.features[0].geometry.coordinates[0]);
-      //console.log(fermate.features[0].geometry.coordinates[1]);
-      //loop over all the stops and search for the closest one between 100m
-      //if there is a stop closer than 100m, show it in the list 
       fermate.features.forEach(element => {
-        //console.log(element.geometry.coordinates[0]);
-        //console.log(element.geometry.coordinates[1]);
         var distance = getDistanceFromLatLonInKm(lat, lon, element.geometry.coordinates[1], element.geometry.coordinates[0]);
         if (distance < 0.1){
           console.log("stop " + element.properties.id_amat + " is " + distance*1000 + "m from you");
-          //add the stop to the list
           var stop = document.createElement("button");
           stop.className = "card";
-          stop.innerHTML = "<span>FERMATA</span><h1>" + element.properties.id_amat + "</h1><span>></span>";
+          stop.innerHTML = "<span>FERMATA</span><h1>" + element.properties.id_amat + "</h1><span>></span>" + "<p>" + element.properties.ubicazione + "</p>";
           document.getElementsByClassName("stops-list")[0].appendChild(stop);
         }
       });
