@@ -134,7 +134,7 @@
     </div>
   
     <button class="radar-btn" onclick="radarButtonClicked()"><img src="radar-area.svg"></button>
-    <!--<p id="debug-message">Debug message: </p>-->
+    <p id="debug-message">Debug message: </p>
     <button class="map-btn" onclick="mapButtonClicked()"><img src="map-location.svg" alt="map-location"></button>
     
   </div>
@@ -166,6 +166,7 @@
         console.log("Latitude : " + position.latitude);
         console.log("Longitude: " + position.longitude);
         console.log("More or less " + position.accuracy + " meters.");
+        document.getElementById("debug-message").innerHTML =  "accuracy: " + position.accuracy + " meters";
 
         checkNearbyStops(position.latitude, position.longitude);
       }
