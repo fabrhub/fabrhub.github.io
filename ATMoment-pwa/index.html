@@ -146,6 +146,23 @@
       color: gray;
       font-size: 0.7rem;
     }
+
+    .adv-space{
+      aspect-ratio: 16 / 9; 
+      border-style: dashed;
+      border-radius: 1rem;
+      border-width: 1px;
+      border-color: rgb(204, 204, 204);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      color: rgb(204, 204, 204);
+      margin: auto;
+    }
+    .adv-space > div {
+      transform: rotate(352deg);
+    }
   </style>
 </head>
 <body>
@@ -182,6 +199,14 @@
         <!--filled with js
             <div class="height-spacer"></div>
         -->
+        <div class="adv-space">
+          <div>
+            <h3>ADV space</h3>
+            <p>contact</p>
+            <p>brimdeep@gmail.com</p>
+            <p>for info</p>
+          </div>  
+        </div>
 
       </div>
       
@@ -263,6 +288,11 @@
           document.getElementsByClassName("stops-list")[0].appendChild(stop);
         }
       });
+      //add adv card
+      var adv = document.createElement("div");
+      adv.className = "adv-space";
+      adv.innerHTML = " <div><h3>ADV space</h3><p>contact</p><p>brimdeep@gmail.com</p><p>for info</p></div>";
+      document.getElementsByClassName("stops-list")[0].appendChild(adv);
       //add a spacer at the end of the list
       var spacer = document.createElement("div");
       spacer.className = "height-spacer";
