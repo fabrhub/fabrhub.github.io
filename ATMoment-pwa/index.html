@@ -31,25 +31,16 @@
     }
 
     body{
-      position: fixed; left: 0; top: 0; right: 0; bottom: 0;
-      width: 100vw;
-      height: 100vh;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
       font-family: 'Raleway', sans-serif;
       background-color: #ebebeb;
     }
-    .screen1{
+    .screen{
       width: 100vw;
       height: 100vh;
       display: flex;
       align-items: center;
       flex-direction: column;
-    }
-    .screen1 > h2 {
-      margin-top: 5em;
-      margin-bottom: 1em;
+      padding-top: 5rem;
     }
     .list-wrapper{
       overflow-y: scroll;
@@ -94,6 +85,14 @@
       border-radius: 50%;
       z-index: 1;
     }
+    .map-btn{
+      position: fixed;
+      bottom: 2rem;
+      left: 2rem;
+      background-color: #177704;
+      border-radius: 50%;
+      z-index: 1;
+    }
     #debug-message{
       position: absolute;
       top: 2rem;
@@ -106,7 +105,7 @@
 </head>
 <body>
 
-  <div class="screen1">
+  <div class="screen">
     <div class="margin-spacer"></div>
     <h2 class>Sei vicino a</h2>
 
@@ -135,7 +134,8 @@
     </div>
   
     <button class="radar-btn" onclick="radarButtonClicked()"><img src="radar-area.svg"></button>
-    <p id="debug-message">Debug message: </p>
+    <!--<p id="debug-message">Debug message: </p>-->
+    <button class="map-btn" onclick="mapButtonClicked()"><img src="map-location.svg" alt="map-location"></button>
     
   </div>
   
@@ -144,11 +144,53 @@
       navigator.serviceWorker.register('./service-worker.js');
     }
 
-    function radarButtonClicked(){
-      console.log("radar");
-      let paragraph = document.getElementById("debug-message");
-      paragraph.innerHTML = paragraph.innerText + " position";
+    //read geojson file and put it in a variable
+    //https://dati.comune.milano.it/dataset/ac494f5d-acd3-4fd3-8cfc-ed24f5c3d923/resource/7d21bd77-3ad1-4235-9a40-8a8cdfeb65a0/download/tpl_fermate.geojson
+    fetch('./fermate-atm-superficie-milano.geojson')
+      .then((response) => response.json())
+      .then((json) => console.log(json));
+
+    // GEOLOCATION
+    var position;
+
+    const options = {
+        enableHighAccuracy: true,
+        timeout: 5000,
+        maximumAge: 0
+    };
+
+    function success(pos) {
+        position = pos.coords;
+
+        console.log('Your current position is:');
+        console.log("Latitude : " + position.latitude);
+        console.log("Longitude: " + position.longitude);
+        console.log("More or less " + position.accuracy + " meters.");
+
+        checkNearbyStops(position.latitude, position.longitude);
+      }
+
+    function error(err) {
+      console.warn(`ERROR(${err.code}): ${err.message}`);
     }
+
+    function checkNearbyStops(lat, lon){
+      console.log("TODO checkNearbyStops");
+    }
+
+    // BUTTONS
+    function radarButtonClicked(){
+      //document.getElementById("debug-message").innerHTML = paragraph.innerText + " position";
+      navigator.geolocation.getCurrentPosition(success, error, options);
+    }
+
+    function mapButtonClicked(){
+      if(position){
+        window.open("https://www.google.com/maps/place/"+position.latitude + "," + position.longitude, "_blank");
+      }
+    }
+
+
   </script>
 </body>
 </html>
