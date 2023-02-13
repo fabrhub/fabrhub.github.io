@@ -246,9 +246,19 @@
           stop.className = "card";
           stop.innerHTML = "<span>FERMATA</span><h1>" + element.properties.id_amat + 
                             "</h1><span>></span>" +
-                             "<div class='ubicazione'><div>" + element.properties.ubicazione + "</div><div>" + Math.round(distance*1000) + " m</div></div>";
+                             "<div class='ubicazione'><div>" + element.properties.ubicazione + "</div><div>" + Math.trunc(distance*1000) + " m</div></div>";
           lines.forEach(line => {
-            stop.innerHTML += "<div class='linea'><span><img src=\"tram-icon.png\" alt=\"tram-icon\"></span><span>" + line + "</span><span>? min</span></div>";
+            let mezzo;
+            if (line >= 1 && line <= 34){
+              mezzo = "tram-icon.svg";
+            } else if (line >= 35 && line <= 89){
+              mezzo = "bus-icon.svg";
+            } else if (line >= 90 && line <= 93){
+              mezzo = "trolleybus-icon.svg";
+            } else {
+              mezzo = "bus-icon.svg";
+            }
+            stop.innerHTML += "<div class='linea'><span><img src=" + mezzo + " alt=\"tram-icon\"></span><span>" + line + "</span><span>? min</span></div>";
           });
           document.getElementsByClassName("stops-list")[0].appendChild(stop);
         }
