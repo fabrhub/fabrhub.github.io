@@ -172,6 +172,7 @@
     }
 
     function checkNearbyStops(lat, lon){
+      document.getElementsByClassName("stops-list")[0].innerHTML = "";
       fermate.features.forEach(element => {
         var distance = getDistanceFromLatLonInKm(lat, lon, element.geometry.coordinates[1], element.geometry.coordinates[0]);
         if (distance < 0.1){
