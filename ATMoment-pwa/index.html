@@ -172,7 +172,9 @@
     }
 
     function checkNearbyStops(lat, lon){
+      //clear the list
       document.getElementsByClassName("stops-list")[0].innerHTML = "";
+      //add the stops
       fermate.features.forEach(element => {
         var distance = getDistanceFromLatLonInKm(lat, lon, element.geometry.coordinates[1], element.geometry.coordinates[0]);
         if (distance < 0.1){
@@ -183,6 +185,10 @@
           document.getElementsByClassName("stops-list")[0].appendChild(stop);
         }
       });
+      //add a spacer at the end of the list
+      var spacer = document.createElement("div");
+      spacer.className = "height-spacer";
+      document.getElementsByClassName("stops-list")[0].appendChild(spacer);
     }
 
     function getDistanceFromLatLonInKm(lat1,lon1,lat2,lon2) {
