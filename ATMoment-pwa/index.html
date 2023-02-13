@@ -64,6 +64,7 @@
       box-shadow: -3px -3px 7px #ffffff, 3px 3px 5px #ceced1;
       border-radius: 15px;
       font-family: 'DM Mono', monospace;
+      padding-bottom: 0.8rem;
     }
     .card > span{
       font-size: 0.8rem;
@@ -75,12 +76,30 @@
       margin-bottom: 0.7rem;
     }
     .card > p {
-      font-size: 0.7rem;
+      font-size: 0.8rem;
       margin-bottom: 0.8rem;
       width: 100%;
       text-align: center;
       padding-left: 2.3rem;
       padding-right: 2.3rem;
+    }
+    .card > div{
+      width: 80%;
+      padding-left: 1rem;
+      padding-right: 1rem;
+      padding-top: 0.1rem;
+      padding-bottom: 0.1rem;
+      border-top: 1px solid #ceced1;
+      font-size: 0.8rem;
+      display: flex;
+      justify-content: flex-start;
+    }
+    .card > div > span:nth-child(1) > img{
+      height: 1rem;
+      margin-right: 0.2rem;
+    }
+    .card > div > span:nth-child(3){
+      margin-left: auto;
     }
 
     .height-spacer{
@@ -116,11 +135,27 @@
 <body>
 
   <div class="screen">
-    <div class="margin-spacer"></div>
     <h2 class>Sei vicino a</h2>
 
     <div class="list-wrapper">
       <div class="stops-list">
+
+        <button class="card">
+          <span>FERMATA</span>
+          <h1>ESEMPIO</h1>
+          <span>&gt;</span>
+          <p>V.le F.Testi, 186 prima di V.le Rodi</p>
+          <div>
+            <span><img src="tram-icon.png" alt="tram-icon"></span>
+            <span>90</span>
+            <span>2 min</span>
+          </div>
+          <div>
+            <span><img src="tram-icon.png" alt="tram-icon"></span>
+            <span>89</span>
+            <span>5 min</span>
+          </div>
+        </button>
         
         <!--filled with js
             <div class="height-spacer"></div>
@@ -131,7 +166,7 @@
     </div>
   
     <button class="radar-btn" onclick="radarButtonClicked()"><img src="radar-area.svg"></button>
-    <p id="debug-message">Debug message: </p>
+    <p id="debug-message"></p>
     <button class="map-btn" onclick="mapButtonClicked()"><img src="map-location.svg" alt="map-location"></button>
     
   </div>
@@ -163,7 +198,7 @@
         console.log("Latitude : " + position.latitude);
         console.log("Longitude: " + position.longitude);
         console.log("More or less " + position.accuracy + " meters.");
-        document.getElementById("debug-message").innerHTML =  "accuracy: " + position.accuracy + " meters";
+        //document.getElementById("debug-message").innerHTML =  "accuracy: " + position.accuracy + " meters";
         checkNearbyStops(position.latitude, position.longitude);
       }
 
@@ -179,9 +214,21 @@
         var distance = getDistanceFromLatLonInKm(lat, lon, element.geometry.coordinates[1], element.geometry.coordinates[0]);
         if (distance < 0.1){
           console.log("stop " + element.properties.id_amat + " is " + distance*1000 + "m from you");
+          //array of lines
+          var lines = [];
+          element.properties.linee.split(",").forEach(line => {
+            lines.push(line);
+          });
+          console.log(lines + " è uguale a " + element.properties.linee);
+          //create the card
           var stop = document.createElement("button");
           stop.className = "card";
-          stop.innerHTML = "<span>FERMATA</span><h1>" + element.properties.id_amat + "</h1><span>></span>" + "<p>" + element.properties.ubicazione + "</p>";
+          stop.innerHTML = "<span>FERMATA</span><h1>" + element.properties.id_amat + 
+                            "</h1><span>></span>" +
+                             "<p>" + element.properties.ubicazione + "</p>";
+          lines.forEach(line => {
+            stop.innerHTML += "<div><span><img src=\"tram-icon.png\" alt=\"tram-icon\"></span><span>" + line + "</span><span>? min</span></div>";
+          });
           document.getElementsByClassName("stops-list")[0].appendChild(stop);
         }
       });
