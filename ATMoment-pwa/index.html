@@ -200,12 +200,92 @@
     .fermata-title > button > img{
       height: 1.4rem;
     }
+
+    .line-lists{
+      width: 100%;
+      padding: 15px;
+    }
+    .card-line-detail{
+      width: 100%;
+      margin-top: 0.5rem;
+      margin-bottom: 0.5rem;
+      display: flex;
+      justify-content: space-evenly;
+      align-items: center;
+      flex-wrap: wrap;
+      background: #ebebeb;
+      box-shadow: -3px -3px 7px #ffffff, 3px 3px 5px #ceced1;
+      border-radius: 15px;
+      font-family: 'DM Mono', monospace;
+    }
+    .card-line-detail > div:nth-child(1){
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-left: 2rem;
+      padding-right: 2rem;
+      padding-top: 1rem;
+    }
+    .card-line-detail > div:nth-child(2){
+      width: 100%;
+      display: flex;
+      align-items: center;
+      padding-left: 2rem;
+      padding-right: 2rem;
+      padding-bottom: 0.2rem;
+      padding-top: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: bold;
+    }
+    .card-line-detail > div:nth-child(1) > img{
+      height: 2.5rem;
+      margin-right: 1.2rem;
+    }
+    .card-line-detail > div:nth-child(1) > span:nth-child(3){
+      margin-left: auto;
+      font-size: 1.4rem;
+      font-weight: bold;
+    }
+    .more-details{
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding-top: 0.5rem;
+      padding-bottom: 0.5rem;
+      padding-left: 2rem;
+      padding-right: 2rem;
+      font-size: 0.8rem;
+      color: #177704;
+    }
+    .more-details > div{
+      width: 100%;
+    }
+    .little-sponsor{
+      margin-left: auto;
+      font-weight: lighter;
+      color: gray;
+      border: 1px dashed gray;
+      border-radius: 10px;
+    }
+    .sponsor{
+      margin-left: 0.6rem;
+      font-weight: lighter;
+      color: gray;
+      border: 1px dashed gray;
+      border-radius: 15px;
+      display: flex;
+      justify-content: center;
+      height: 5rem;
+      align-items: center;
+    }
   </style>
 </head>
 <body>
 
   <div class="screen" id="lista-fermate">
-    <h2 class>Sei vicino a</h2>
+    <h2>Sei vicino a</h2>
 
     <div class="list-wrapper">
       <div class="stops-list">
@@ -257,13 +337,97 @@
 
   <div class="screen display-none" id="fermata-detail">
     <button class="back-btn" onclick="backButtonClicked()"><img src="back-icon.svg" alt="back-arrow"></button>
-    <div class="fermata-detail-wrapper">
-      <div class="fermata-title">
-        <span>FERMATA</span>
-        <span>23564</span>
-        <button><img src="map-location.svg"></button>
-      </div>
+    <div class="fermata-title">
+      <span>FERMATA</span>
+      <span>00000</span>
+      <button><img src="map-location.svg"></button>
+    </div>
+    <div class="list-wrapper">
+      <div class="line-lists">
 
+        <div class="card-line-detail">
+          <div>
+            <img src="tram-icon.png" alt="tram-icon">
+            <span>7</span>
+            <span>2 min</span>
+          </div>
+          <div>
+            <div>Precotto M1</div>
+            <div class="little-sponsor">sponsor</div>
+          </div>
+          <div class="more-details">
+            <div>
+              <div>•Zara M3-M5</div>
+              <div>•Marche</div>
+              <div>•Istria</div>
+              <div>•Ca'granda</div>
+              <div>•Bicocca</div>
+              <div>•Università Bicocca</div>
+              <div>•Stazione Grego Pirelli</div>
+              <div>•Teatro Arcimboldi</div>
+              <div class="sponsor">sponsor</div>
+              <div>•Precotto M1</div>
+            </div>
+          </div>
+          <button><img src="down-arrow.svg"></button>
+        </div>
+
+        <div class="card-line-detail">
+          <div>
+            <img src="bus-icon.svg" alt="tram-icon">
+            <span>69</span>
+            <span>3 min</span>
+          </div>
+          <div>
+            <div>Ammammata</div>
+            <div style="margin-left: auto;">
+              <img style="height: 1.9rem;" src="https://upload.wikimedia.org/wikipedia/it/f/fa/Logo_esselunga.png">
+            </div>
+          </div>
+          <div class="more-details">
+            <div>
+              <div>•Bicocca</div>
+              <div>•Fermata con Esselunga</div>
+              <div>
+                <img style="
+                  margin-left: 0.8rem;
+                  height: 12rem;
+                  margin-top: 0.4rem;" 
+                  src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExNDA2OWRmODc4NTAzMGQ1NDUzOGUyMjljMjU4Yzk5NGUwNDY5NDgyNiZjdD1n/QtkHizjEXmfqJYZrAo/giphy.gif">
+              </div>
+              <div>•Stazione Grego Pirelli</div>
+              <div>•Teatro Alla Sottoscala</div>
+              <div>•Capolinea</div>
+            </div>
+          </div>
+          <button><img src="down-arrow.svg"></button>
+        </div>
+
+        <div class="card-line-detail">
+          <div>
+            <img src="trolleybus-icon.svg" alt="tram-icon">
+            <span>90</span>
+            <span>8 min</span>
+          </div>
+          <div>
+            <div>Ospedale Cimitero</div>
+            <div class="little-sponsor">sponsor</div>
+          </div>
+          <div class="more-details">
+            <div>
+              <div>•Bella Fermata</div>
+              <div>•Marche</div>
+              <div>•Bicocca Village</div>
+              <div class="sponsor">sponsor</div>
+              <div>•Ca'granda</div>
+              <div>•Capo</div>
+            </div>
+          </div>
+          <button><img src="down-arrow.svg"></button>
+        </div>
+        
+        <div class="height-spacer"></div>
+      </div>
     </div>
   </div>
   
