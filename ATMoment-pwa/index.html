@@ -149,6 +149,7 @@
 
     .adv-space{
       aspect-ratio: 16 / 9; 
+      max-width: 275px;
       border-style: dashed;
       border-radius: 1rem;
       border-width: 1px;
@@ -163,11 +164,47 @@
     .adv-space > div {
       transform: rotate(352deg);
     }
+
+    .display-none{
+      display: none;
+    }
+
+    .back-btn{
+      position: fixed;
+      top: 2rem;
+      left: 2rem;
+      z-index: 1;
+    }
+
+    .fermata-detail-wrapper{
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .fermata-title{
+      font-size: 1.4rem;
+      margin-top: 0.7rem;
+      margin-bottom: 0.7rem;
+      display: flex;
+      align-items: center;
+      width: 70%;
+    }
+    .fermata-title > span:nth-child(2){
+      font-family: 'DM Mono', monospace;
+      margin-left: 0.7rem;
+    }
+    .fermata-title > button{
+      margin-left: auto;
+    }
+    .fermata-title > button > img{
+      height: 1.4rem;
+    }
   </style>
 </head>
 <body>
 
-  <div class="screen">
+  <div class="screen" id="lista-fermate">
     <h2 class>Sei vicino a</h2>
 
     <div class="list-wrapper">
@@ -216,6 +253,18 @@
     <p id="debug-message"></p>
     <button class="map-btn" onclick="mapButtonClicked()"><img src="map-location.svg" alt="map-location"></button>
     
+  </div>
+
+  <div class="screen display-none" id="fermata-detail">
+    <button class="back-btn" onclick="backButtonClicked()"><img src="back-icon.svg" alt="back-arrow"></button>
+    <div class="fermata-detail-wrapper">
+      <div class="fermata-title">
+        <span>FERMATA</span>
+        <span>23564</span>
+        <button><img src="map-location.svg"></button>
+      </div>
+
+    </div>
   </div>
   
   <script>
@@ -269,6 +318,8 @@
           //create the card
           var stop = document.createElement("button");
           stop.className = "card";
+          stop.id = element.properties.id_amat;
+          stop.onclick = function() {stopClicked(this.id)};
           stop.innerHTML = "<span>FERMATA</span><h1>" + element.properties.id_amat + 
                             "</h1><span>></span>" +
                              "<div class='ubicazione'><div>" + element.properties.ubicazione + "</div><div>" + Math.trunc(distance*1000) + " m</div></div>";
@@ -297,6 +348,47 @@
       var spacer = document.createElement("div");
       spacer.className = "height-spacer";
       document.getElementsByClassName("stops-list")[0].appendChild(spacer);
+    }
+
+    function stopClicked(id){
+      // hide first screen id="lista-fermate"
+      document.getElementById("lista-fermate").classList.add("display-none");
+      // show second screen id="fermata-detail"
+      document.getElementById("fermata-detail").classList.remove("display-none");
+      console.log("stop " + id + " clicked");
+      /*
+      //add the stop info
+      fermate.features.forEach(element => {
+        if (element.properties.id_amat == id){
+          document.getElementById("fermata-detail").innerHTML += "<h1>" + element.properties.id_amat + "</h1><div class='ubicazione'><div>" + element.properties.ubicazione + "</div><div><button><img src='map-location.svg'></button></div></div>";
+          //array of lines
+          var lines = [];
+          element.properties.linee.split(",").forEach(line => {
+            lines.push(line);
+          });
+          lines.forEach(line => {
+            let mezzo;
+            if (line >= 1 && line <= 34){
+              mezzo = "tram-icon.svg";
+            } else if (line >= 35 && line <= 89){
+              mezzo = "bus-icon.svg";
+            } else if (line >= 90 && line <= 93){
+              mezzo = "trolleybus-icon.svg";
+            } else {
+              mezzo = "bus-icon.svg";
+            }
+            document.getElementById("fermata-detail").innerHTML += "<div class=\"linea\"><span><img src=" + mezzo + " alt=\"tram-icon\"></span><span>" + line + "</span><span>? min</span></div>";
+          });
+        }
+      });
+      */
+    }
+
+    function backButtonClicked(){
+      // hide second screen id="fermata-detail"
+      document.getElementById("fermata-detail").classList.add("display-none");
+      // show first screen id="lista-fermate"
+      document.getElementById("lista-fermate").classList.remove("display-none");
     }
 
     function getDistanceFromLatLonInKm(lat1,lon1,lat2,lon2) {
