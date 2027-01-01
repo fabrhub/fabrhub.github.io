@@ -1,12 +1,427 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>fabrhub</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Small things fabrhub has built and put online.">
+  <title>fabrhub</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --page: light-dark(#f3f5f4, #12171a);
+      --surface: light-dark(#ffffff, #1b2226);
+      --text: light-dark(#172024, #e8eeec);
+      --muted: light-dark(#56646a, #9aa9ae);
+      --line: light-dark(#d9dfdd, #2c363b);
+      --focus: light-dark(#1b5fc1, #8ab8ff);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--text);
+      font: 1rem/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .wrapper {
+      max-width: 68rem;
+      margin: 0 auto;
+      padding: clamp(2.5rem, 8vw, 5.5rem) clamp(1.25rem, 4vw, 2.5rem) 3rem;
+    }
+
+    header {
+      margin-bottom: clamp(2rem, 5vw, 3.5rem);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.5rem, 8vw, 4.25rem);
+      font-weight: 750;
+      line-height: 1;
+      letter-spacing: -0.045em;
+    }
+
+    header p {
+      margin: 1rem 0 0;
+      color: var(--muted);
+      font-size: 1.125rem;
+    }
+
+    a {
+      color: inherit;
+      text-underline-offset: 0.2em;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+      gap: 1.25rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+
+    .card:hover {
+      border-color: var(--muted);
+      transform: translateY(-2px);
+    }
+
+    .cover {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .card-body {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      padding: 1.125rem 1.25rem 1.125rem;
+    }
+
+    .card h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      overflow-wrap: anywhere;
+    }
+
+    .card h2 a {
+      text-decoration: none;
+    }
+
+    /* Makes the whole card clickable while keeping a single real link. */
+    .card h2 a::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+
+    .card h2 a:focus-visible {
+      outline: none;
+    }
+
+    .card:has(h2 a:focus-visible) {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .description {
+      margin: 0.5rem 0 0;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .meta {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin: auto 0 0;
+      padding-top: 1rem;
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    .source {
+      position: relative;
+      z-index: 1;
+    }
+
+    .source:hover {
+      color: var(--text);
+    }
+
+    .status {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .status:empty {
+      display: none;
+    }
+
+    .status button {
+      margin-left: 0.5rem;
+      padding: 0.35rem 0.8rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--text);
+      font: inherit;
+      cursor: pointer;
+    }
+
+    footer {
+      margin-top: clamp(3rem, 8vw, 5rem);
+      color: var(--muted);
+      font-size: 0.9375rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card {
+        transition: none;
+      }
+
+      .card:hover {
+        transform: none;
+      }
+    }
+  </style>
 </head>
 <body>
-    <h1>fabrhub</h1>
-    <p>fabrhub</p>
+  <div class="wrapper">
+    <header>
+      <h1>fabrhub</h1>
+      <p>Small things I've built and put online.</p>
+    </header>
+
+    <main>
+      <p class="status" id="status" role="status">Loading projects…</p>
+      <ul class="grid" id="projects"></ul>
+      <noscript>
+        <p>This list needs JavaScript. You can browse everything <a href="https://github.com/fabrhub?tab=repositories">on GitHub</a> instead.</p>
+      </noscript>
+    </main>
+
+    <footer>
+      <a href="https://github.com/fabrhub">GitHub profile</a>
+    </footer>
+  </div>
+
+  <script>
+    const GITHUB_USER = "fabrhub";
+    const SITE_HOST = `${GITHUB_USER}.github.io`;
+    const API_URL = `https://api.github.com/users/${GITHUB_USER}/repos?per_page=100&sort=pushed`;
+
+    // Repositories that should never get a card, even if they have a website.
+    const HIDDEN_REPOS = [SITE_HOST];
+
+    // GitHub allows 60 anonymous requests per hour for each visitor.
+    const CACHE_KEY = "projects-v1";
+    const CACHE_TTL_MS = 10 * 60 * 1000;
+
+    const COVER_COLORS = [
+      ["#0f5c5c", "#f2b544"],
+      ["#27408b", "#f58f7c"],
+      ["#7a2e4d", "#f3c9b5"],
+      ["#2f5d3a", "#d5e07b"],
+      ["#b5462f", "#fbd9a0"],
+      ["#4a3b78", "#8fd3c8"]
+    ];
+
+    const grid = document.getElementById("projects");
+    const statusMessage = document.getElementById("status");
+
+    // Returns a usable website from the repository's "Website" field, or null.
+    function parseWebsite(homepage) {
+      const value = (homepage || "").trim();
+      if (!value) return null;
+
+      try {
+        const url = new URL(/^[a-z][a-z\d+.-]*:/i.test(value) ? value : `https://${value}`);
+        const isWeb = url.protocol === "https:" || url.protocol === "http:";
+        const isGitHub = url.hostname === "github.com" || url.hostname === "www.github.com";
+        return isWeb && !isGitHub ? url.href : null;
+      } catch {
+        return null;
+      }
+    }
+
+    // The "Website" field wins; otherwise fall back to the GitHub Pages address.
+    function getSiteUrl(repo) {
+      const website = parseWebsite(repo.homepage);
+      if (website) return website;
+      return repo.has_pages ? `https://${SITE_HOST}/${encodeURIComponent(repo.name)}/` : null;
+    }
+
+    function toProjects(repos) {
+      return repos
+        .filter((repo) => !HIDDEN_REPOS.includes(repo.name))
+        .map((repo) => ({
+          name: repo.name,
+          description: repo.description,
+          pushedAt: repo.pushed_at,
+          sourceUrl: repo.html_url,
+          siteUrl: getSiteUrl(repo)
+        }))
+        .filter((project) => project.siteUrl);
+    }
+
+    async function fetchProjects() {
+      const response = await fetch(API_URL, {
+        headers: { Accept: "application/vnd.github+json" }
+      });
+      if (!response.ok) throw new Error(`GitHub API responded with ${response.status}`);
+      return toProjects(await response.json());
+    }
+
+    // Storage can be unavailable (e.g. private browsing), so failures are ignored.
+    function readCache() {
+      try {
+        const cache = JSON.parse(localStorage.getItem(CACHE_KEY));
+        return Array.isArray(cache?.projects) ? cache : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function writeCache(projects) {
+      try {
+        localStorage.setItem(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), projects }));
+      } catch {
+        // The page works without a cache.
+      }
+    }
+
+    // Small seeded generator: the same name always produces the same cover.
+    function createRandom(seedText) {
+      let state = 2166136261;
+      for (const character of seedText) {
+        state = Math.imul(state ^ character.codePointAt(0), 16777619);
+      }
+      return () => {
+        state = (state + 0x6d2b79f5) | 0;
+        let value = Math.imul(state ^ (state >>> 15), 1 | state);
+        value = (value + Math.imul(value ^ (value >>> 7), 61 | value)) ^ value;
+        return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    // Draws a grid of quarter circles, so every project gets its own pattern.
+    function createCover(name) {
+      const namespace = "http://www.w3.org/2000/svg";
+      const columns = 6;
+      const rows = 2;
+      const size = 40;
+      const random = createRandom(name);
+      const [background, foreground] = COVER_COLORS[Math.floor(random() * COVER_COLORS.length)];
+
+      const svg = document.createElementNS(namespace, "svg");
+      svg.setAttribute("class", "cover");
+      svg.setAttribute("viewBox", `0 0 ${columns * size} ${rows * size}`);
+      svg.setAttribute("aria-hidden", "true");
+
+      const backdrop = document.createElementNS(namespace, "rect");
+      backdrop.setAttribute("width", "100%");
+      backdrop.setAttribute("height", "100%");
+      backdrop.setAttribute("fill", background);
+      svg.append(backdrop);
+
+      for (let row = 0; row < rows; row++) {
+        for (let column = 0; column < columns; column++) {
+          if (random() < 0.25) continue;
+          const rotation = Math.floor(random() * 4) * 90;
+          const x = column * size;
+          const y = row * size;
+          const shape = document.createElementNS(namespace, "path");
+          shape.setAttribute("d", `M${x} ${y}h${size}a${size} ${size} 0 0 1 ${-size} ${size}z`);
+          shape.setAttribute("transform", `rotate(${rotation} ${x + size / 2} ${y + size / 2})`);
+          shape.setAttribute("fill", foreground);
+          // A thin stroke hides the hairline gaps between neighbouring shapes.
+          shape.setAttribute("stroke", foreground);
+          shape.setAttribute("stroke-width", "0.5");
+          svg.append(shape);
+        }
+      }
+
+      return svg;
+    }
+
+    function createElement(tag, className, text) {
+      const element = document.createElement(tag);
+      if (className) element.className = className;
+      if (text) element.textContent = text;
+      return element;
+    }
+
+    function createCard(project) {
+      const card = createElement("li", "card");
+      const body = createElement("div", "card-body");
+
+      const title = createElement("h2");
+      const siteLink = createElement("a", "", project.name);
+      siteLink.href = project.siteUrl;
+      title.append(siteLink);
+      body.append(title);
+
+      if (project.description) {
+        body.append(createElement("p", "description", project.description));
+      }
+
+      const meta = createElement("p", "meta");
+      const updated = new Date(project.pushedAt).toLocaleDateString("en", {
+        month: "short",
+        year: "numeric"
+      });
+      const sourceLink = createElement("a", "source", "Source");
+      sourceLink.href = project.sourceUrl;
+      sourceLink.setAttribute("aria-label", `Source code of ${project.name}`);
+      meta.append(createElement("span", "", `Updated ${updated}`), sourceLink);
+      body.append(meta);
+
+      card.append(createCover(project.name), body);
+      return card;
+    }
+
+    function renderProjects(projects) {
+      grid.replaceChildren(...projects.map(createCard));
+      statusMessage.textContent = projects.length ? "" : "Nothing published yet.";
+    }
+
+    function renderError() {
+      const retryButton = createElement("button", "", "Try again");
+      retryButton.type = "button";
+      retryButton.addEventListener("click", loadProjects);
+      statusMessage.replaceChildren("Couldn't load the projects from GitHub.", retryButton);
+    }
+
+    async function loadProjects() {
+      const cache = readCache();
+
+      if (cache) {
+        renderProjects(cache.projects);
+        if (Date.now() - cache.savedAt < CACHE_TTL_MS) return;
+      } else {
+        statusMessage.textContent = "Loading projects…";
+      }
+
+      try {
+        const projects = await fetchProjects();
+        writeCache(projects);
+        renderProjects(projects);
+      } catch (error) {
+        console.error(error);
+        // An older list is more useful than an error message.
+        if (!cache) renderError();
+      }
+    }
+
+    loadProjects();
+  </script>
 </body>
 </html>
